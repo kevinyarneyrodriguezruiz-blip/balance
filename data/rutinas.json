@@ -1,0 +1,243 @@
+[
+  {
+    "id": "casa",
+    "nombre": "Casa — sin equipo",
+    "dias_semana": [
+      "lunes",
+      "miercoles",
+      "viernes"
+    ],
+    "ejercicios": [
+      {
+        "nombre": "Sentadilla con peso corporal (o mochila cargada)",
+        "series": 4,
+        "rep_min": 15,
+        "rep_max": 15,
+        "rir": 2
+      },
+      {
+        "nombre": "Flexiones de pecho",
+        "series": 4,
+        "rep_min": null,
+        "rep_max": null,
+        "rir": 1
+      },
+      {
+        "nombre": "Zancadas alternadas (por pierna)",
+        "series": 3,
+        "rep_min": 12,
+        "rep_max": 12,
+        "rir": 2
+      },
+      {
+        "nombre": "Remo con banda elastica o mochila y mesa",
+        "series": 4,
+        "rep_min": 12,
+        "rep_max": 12,
+        "rir": 2
+      },
+      {
+        "nombre": "Puente de gluteo",
+        "series": 3,
+        "rep_min": 15,
+        "rep_max": 15,
+        "rir": 1
+      },
+      {
+        "nombre": "Elevacion de talones",
+        "series": 3,
+        "rep_min": 20,
+        "rep_max": 20,
+        "rir": 1
+      },
+      {
+        "nombre": "Plancha frontal",
+        "series": 3,
+        "duracion_seg": 40
+      }
+    ]
+  },
+  {
+    "id": "torso_a",
+    "nombre": "Torso A",
+    "ejercicios": [
+      {
+        "nombre": "Press banca con mancuernas",
+        "series": 4,
+        "rep_min": 8,
+        "rep_max": 10,
+        "rir": 2
+      },
+      {
+        "nombre": "Remo con barra",
+        "series": 4,
+        "rep_min": 8,
+        "rep_max": 10,
+        "rir": 2
+      },
+      {
+        "nombre": "Press militar",
+        "series": 3,
+        "rep_min": 10,
+        "rep_max": 10,
+        "rir": 2
+      },
+      {
+        "nombre": "Jalon al pecho",
+        "series": 3,
+        "rep_min": 10,
+        "rep_max": 12,
+        "rir": 1
+      },
+      {
+        "nombre": "Curl biceps",
+        "series": 3,
+        "rep_min": 12,
+        "rep_max": 12,
+        "rir": 1
+      },
+      {
+        "nombre": "Extension triceps",
+        "series": 3,
+        "rep_min": 12,
+        "rep_max": 12,
+        "rir": 1
+      }
+    ]
+  },
+  {
+    "id": "pierna_a",
+    "nombre": "Pierna A",
+    "ejercicios": [
+      {
+        "nombre": "Sentadilla",
+        "series": 4,
+        "rep_min": 8,
+        "rep_max": 8,
+        "rir": 2
+      },
+      {
+        "nombre": "Peso muerto rumano",
+        "series": 3,
+        "rep_min": 10,
+        "rep_max": 10,
+        "rir": 2
+      },
+      {
+        "nombre": "Prensa",
+        "series": 3,
+        "rep_min": 12,
+        "rep_max": 12,
+        "rir": 1
+      },
+      {
+        "nombre": "Zancadas (por pierna)",
+        "series": 3,
+        "rep_min": 12,
+        "rep_max": 12,
+        "rir": 2
+      },
+      {
+        "nombre": "Elevacion de talones",
+        "series": 4,
+        "rep_min": 15,
+        "rep_max": 15,
+        "rir": 1
+      },
+      {
+        "nombre": "Plancha frontal",
+        "series": 3,
+        "duracion_seg": 40
+      }
+    ]
+  },
+  {
+    "id": "torso_b",
+    "nombre": "Torso B",
+    "ejercicios": [
+      {
+        "nombre": "Press inclinado",
+        "series": 4,
+        "rep_min": 8,
+        "rep_max": 10,
+        "rir": 2
+      },
+      {
+        "nombre": "Remo en polea",
+        "series": 4,
+        "rep_min": 10,
+        "rep_max": 10,
+        "rir": 2
+      },
+      {
+        "nombre": "Aperturas",
+        "series": 3,
+        "rep_min": 12,
+        "rep_max": 12,
+        "rir": 1
+      },
+      {
+        "nombre": "Face pull",
+        "series": 3,
+        "rep_min": 15,
+        "rep_max": 15,
+        "rir": 1
+      },
+      {
+        "nombre": "Curl martillo",
+        "series": 3,
+        "rep_min": 12,
+        "rep_max": 12,
+        "rir": 1
+      },
+      {
+        "nombre": "Fondos en banco",
+        "series": 3,
+        "rep_min": 12,
+        "rep_max": 12,
+        "rir": 1
+      }
+    ]
+  },
+  {
+    "id": "pierna_b",
+    "nombre": "Pierna B",
+    "ejercicios": [
+      {
+        "nombre": "Peso muerto",
+        "series": 4,
+        "rep_min": 6,
+        "rep_max": 8,
+        "rir": 2
+      },
+      {
+        "nombre": "Sentadilla bulgara (por pierna)",
+        "series": 3,
+        "rep_min": 10,
+        "rep_max": 10,
+        "rir": 2
+      },
+      {
+        "nombre": "Curl femoral",
+        "series": 3,
+        "rep_min": 12,
+        "rep_max": 12,
+        "rir": 1
+      },
+      {
+        "nombre": "Hip thrust",
+        "series": 3,
+        "rep_min": 12,
+        "rep_max": 12,
+        "rir": 1
+      },
+      {
+        "nombre": "Crunch en polea",
+        "series": 3,
+        "rep_min": 15,
+        "rep_max": 15,
+        "rir": 1
+      }
+    ]
+  }
+]

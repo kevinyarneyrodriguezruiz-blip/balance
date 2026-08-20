@@ -1,4 +1,10 @@
-import { obtenerEstado, sembrarAlimentosSiVacio, sembrarRecetasSiVacio, sembrarPlanSemanalSiVacio } from "./db.js";
+import {
+  obtenerEstado,
+  sembrarAlimentosSiVacio,
+  sembrarRecetasSiVacio,
+  sembrarPlanSemanalSiVacio,
+  sembrarRutinasSiVacio,
+} from "./db.js";
 import { el } from "./ui.js";
 
 const PESTAÑAS = [
@@ -89,6 +95,7 @@ async function sembrarDatosBase() {
   await sembrarJson("./data/alimentos.json", sembrarAlimentosSiVacio);
   await sembrarJson("./data/recetas.json", sembrarRecetasSiVacio);
   await sembrarJson("./data/plan_semanal.json", sembrarPlanSemanalSiVacio);
+  await sembrarJson("./data/rutinas.json", sembrarRutinasSiVacio);
 }
 
 async function iniciar() {

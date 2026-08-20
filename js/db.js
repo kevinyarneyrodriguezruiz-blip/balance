@@ -42,7 +42,7 @@ function estadoInicial() {
       { fecha: perfil.fecha_inicio, peso_kg: perfil.peso_inicial_kg, cintura_cm: null, nota: "" },
     ],
     rutinas: [],
-    rutina_activa_id: null,
+    programa_activo: "casa",
     registros_entreno: [],
     antojos: [],
     ajustes_calorias: [],
@@ -222,15 +222,15 @@ export function sembrarRutinasSiVacio(lista) {
   return estado.rutinas;
 }
 
-export function obtenerRutinaActivaId() {
-  return cargar().rutina_activa_id;
+export function obtenerProgramaActivo() {
+  return cargar().programa_activo;
 }
 
-export function establecerRutinaActiva(id) {
+export function establecerProgramaActivo(programa) {
   const estado = cargar();
-  estado.rutina_activa_id = id;
+  estado.programa_activo = programa;
   persistir();
-  return id;
+  return programa;
 }
 
 export function obtenerRegistrosEntreno() {

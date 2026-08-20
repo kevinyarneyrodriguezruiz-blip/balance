@@ -1,5 +1,38 @@
 # Bitácora de decisiones técnicas
 
+## Fase 5 — vista Gym: rutinas, registro de series, progresión
+
+**Construido:** `data/rutinas.json` (rutina "Casa" de §7.2, y "Torso A/Pierna
+A/Torso B/Pierna B" de §7.3), `js/vistas/gym.js`: selector Casa/Gimnasio,
+detección del día de rutina según el día de la semana real, "última sesión"
+por ejercicio, marca de progresión (↑ sube 2.5 kg cuando todas las series de
+la última sesión llegaron al rango alto de reps), entrada rápida por serie
+con botones ±2.5 kg.
+
+**Decisión — el "ciclo" de Torso/Pierna se ancla a días de la semana fijos,
+no a un contador rotativo:** §7.3 describe "Día 1…Día 5" como una secuencia,
+pero la rutina de casa (§7.2) sí especifica días fijos (lunes/miércoles/
+viernes). Para ser consistente y no tener que rastrear una "fecha de inicio
+del ciclo" en el estado, Torso/Pierna también se ancló a días fijos:
+lunes=Torso A, martes=Pierna A, miércoles=descanso, jueves=Torso B,
+viernes=Pierna B, fin de semana=descanso. Es más simple y predecible que un
+contador que puede desincronizarse si un día se salta.
+
+**Decisión — se reemplazó `rutina_activa_id` (agregado en la Fase 1 pero
+nunca usado) por `programa_activo`:** el campo original suponía elegir una
+sola rutina activa, pero el programa de gimnasio son 4 rutinas relacionadas
+(Torso A/B, Pierna A/B) que se alternan solas según el día. `programa_activo`
+guarda `"casa"` o `"gym_torso_pierna"` y la vista deriva la rutina exacta del
+día a partir de ahí. No rompe nada de fases anteriores porque el campo viejo
+no se usaba en ninguna vista todavía.
+
+**Decisión — el campo `reps` de una serie se reutiliza como segundos para
+ejercicios isométricos (plancha):** el modelo de datos de §4 no tiene un
+campo de duración en `registros_entreno.series`. En vez de ampliar el
+esquema para un solo ejercicio, "Plancha frontal" guarda los segundos
+sostenidos en el mismo campo `reps` — el nombre del ejercicio ya dice de qué
+se trata.
+
 ## Fase 4 — vista Cuerpo: gráfico, promedio móvil, proyección
 
 **Construido:** `calculos.js` ganó `promedioMovil()` (ventana de 7 días de
