@@ -32,6 +32,17 @@ export function diaSemanaClave(fechaIso) {
   return DIAS_SEMANA[new Date(fechaIso + "T00:00:00").getDay()];
 }
 
+export function restarDias(fechaIso, dias) {
+  const fecha = new Date(fechaIso + "T00:00:00");
+  fecha.setDate(fecha.getDate() - dias);
+  return fecha.toISOString().slice(0, 10);
+}
+
+// Array de `n` fechas ISO ascendentes que terminan en `hastaIso` (incluida).
+export function ultimosNDias(n, hastaIso) {
+  return Array.from({ length: n }, (_, i) => restarDias(hastaIso, n - 1 - i));
+}
+
 export { DIAS_SEMANA };
 
 const scriptsCargados = new Map();

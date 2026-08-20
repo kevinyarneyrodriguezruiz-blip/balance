@@ -90,6 +90,38 @@ export function proyeccion(promedioActual, pesoObjetivo, tendenciaSemanalKg, hoy
   return { semanasRestantes, fechaEstimada: fecha.toISOString().slice(0, 10) };
 }
 
+// Cuenta un dia como "adherente" si tiene registro de desayuno, almuerzo y
+// cena (la merienda no cuenta: es el antojo presupuestado, no una comida
+// principal que se pueda "fallar").
+export function adherencia(registrosComida, fechas) {
+  const momentosClave = ["desayuno", "almuerzo", "cena"];
+  const diasCompletos = fechas.filter((fecha) =>
+    momentosClave.every((momento) => registrosComida.some((r) => r.fecha === fecha && r.momento === momento))
+  ).length;
+  return (diasCompletos / fechas.length) * 100;
+}
+
+// Compara el promedio movil de hoy contra el de hace 14 dias y sugiere un
+// ajuste de kcal_objetivo. Nunca se aplica sola: solo sugiere.
+export function sugerenciaAjuste(promedioHace14, promedioHoy, kcalObjetivoActual, pisoKcal = 1700) {
+  const deltaKg = promedioHace14 - promedioHoy; // positivo = bajaste de peso
+  let kcalNueva = kcalObjetivoActual;
+  let motivo = "";
+
+  if (deltaKg < 0.5) {
+    kcalNueva = Math.max(kcalObjetivoActual - 150, pisoKcal);
+    motivo = "El promedio móvil bajó menos de 0.5 kg en las últimas 2 semanas.";
+  } else if (deltaKg > 2.0) {
+    kcalNueva = kcalObjetivoActual + 150;
+    motivo = "El promedio móvil bajó más de 2 kg en las últimas 2 semanas: vas muy rápido.";
+  } else {
+    return null;
+  }
+
+  if (kcalNueva === kcalObjetivoActual) return null;
+  return { kcal_anterior: kcalObjetivoActual, kcal_nueva: kcalNueva, motivo };
+}
+
 export function calcularMacrosReceta(receta, alimentos) {
   const porId = Object.fromEntries(alimentos.map((a) => [a.id, a]));
   return receta.ingredientes.reduce(

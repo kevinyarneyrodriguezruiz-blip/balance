@@ -1,5 +1,60 @@
 # Bitácora de decisiones técnicas
 
+## Fase 6 — SOS, Análisis, exportar/importar
+
+**Construido:** `js/vistas/sos.js` (flujo guiado a pantalla completa:
+gatillo + intensidad → temporizador de 10 min con agua/respiración 4-7-8
+animada/caminata → pregunta del huevo cocido → si es hambre real, ofrece y
+registra la merienda planificada de un toque; si es emocional, registra el
+resultado sin juzgarlo). `js/vistas/analisis.js`: resumen semanal (kcal
+promedio vs. objetivo, adherencia, proteína promedio, cambio de peso,
+antojos y % resistidos), gráfico de barras de kcal por día con línea de
+objetivo, mapa de gatillos (por hora del día y por tipo, con todo el
+histórico de antojos, no solo la semana), tarjeta de sugerencia de ajuste
+con Aplicar/Ignorar, y exportar/importar JSON de respaldo manual.
+`calculos.js` ganó `adherencia()` y `sugerenciaAjuste()`.
+
+**Decisión — "adherencia" cuenta desayuno+almuerzo+cena, no la merienda:**
+§8.1 dice "¿Registré las 3 comidas?" sin especificar cuáles. Se excluyó la
+merienda porque el propio plan la trata como el presupuesto de antojos, no
+como una comida que se pueda "fallar" — meterla en la métrica de adherencia
+iría en contra del tono "sin culpa" si un día no hay antojo que gestionar.
+
+**Decisión — "Aplicar" el ajuste sugerido modifica `perfil.deficit_kcal`, no
+un valor de kcal suelto:** `objetivos.kcal_objetivo` siempre se recalcula
+desde `perfil` (Fase 1), así que "aplicar" un ajuste de +/-150 kcal ajusta el
+`deficit_kcal` en esa misma magnitud y deja que `calcularObjetivos()` vuelva
+a derivar el número — así el ajuste sobrevive a futuros recálculos (cambios
+de peso, etc.) en vez de ser un valor fijo que un recálculo posterior
+pisaría silenciosamente.
+
+**Decisión — el mapa de gatillos usa todo el histórico, no solo 7 días:**
+§6.7 separa "resumen semanal" del "mapa de gatillos" como líneas distintas;
+con solo una semana de datos el patrón por hora/gatillo casi nunca tiene
+suficientes puntos para ser útil, así que ese gráfico específico mira todos
+los antojos registrados alguna vez.
+
+**Decisión — exportar/importar es reemplazo completo, no merge:** "Importar
+JSON" sobrescribe todo `localStorage` con el archivo (pidiendo confirmación
+explícita antes). Fusionar datos campo por campo sería mucho más complejo y
+no lo pidió la especificación; para el caso de uso real (restaurar un
+respaldo en un iPhone nuevo, o deshacer un desastre) reemplazar es lo que
+realmente hace falta.
+
+**Verificado:** `adherencia()` y `sugerenciaAjuste()` probados con datos
+sintéticos (adherencia da 57.1% con 4 de 7 días completos; la sugerencia
+respeta el piso de 1700 kcal). Los 4 módulos nuevos/editados pasan
+`node --check`. Barrido final: los 23 archivos del proyecto (HTML, JS, CSS,
+JSON, íconos) responden 200 vía `python3 -m http.server`, y los 4 JSON de
+`data/` son JSON válido.
+
+**Pendiente de verificación manual:** el flujo completo de SOS (temporizador,
+animación de respiración, las tres decisiones al final) y los gráficos de
+Chart.js no se probaron en un navegador real porque este entorno no tiene
+uno disponible — Kevin debe abrir la app en Safari y recorrer los 4 toques
+del registro diario, el flujo SOS completo, y exportar/importar un respaldo
+antes de confiar en que todo se siente bien.
+
 ## Fase 5 — vista Gym: rutinas, registro de series, progresión
 
 **Construido:** `data/rutinas.json` (rutina "Casa" de §7.2, y "Torso A/Pierna
