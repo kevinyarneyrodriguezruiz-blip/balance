@@ -1,4 +1,4 @@
-import { obtenerEstado } from "./db.js";
+import { obtenerEstado, sembrarAlimentosSiVacio } from "./db.js";
 import { el } from "./ui.js";
 
 const PESTAÑAS = [
@@ -9,11 +9,15 @@ const PESTAÑAS = [
   { ruta: "analisis", etiqueta: "Análisis", icono: "📊" },
 ];
 
+// Rutas que ocupan toda la pantalla como una hoja modal: se oculta el nav y el SOS.
+const PANTALLAS_COMPLETAS = ["registrar", "sos"];
+
 const RUTA_POR_DEFECTO = "hoy";
 
-function rutaActual() {
+function analizarHash() {
   const cruda = location.hash.replace(/^#\/?/, "");
-  return cruda || RUTA_POR_DEFECTO;
+  const [ruta, cadenaQuery] = cruda.split("?");
+  return { ruta: ruta || RUTA_POR_DEFECTO, params: new URLSearchParams(cadenaQuery || "") };
 }
 
 function renderNav(contenedor, activa) {
@@ -32,11 +36,11 @@ function renderNav(contenedor, activa) {
   contenedor.replaceChildren(...botones);
 }
 
-async function renderVista(nombreRuta, contenedorPrincipal) {
+async function renderVista(nombreRuta, params, contenedorPrincipal) {
   contenedorPrincipal.setAttribute("aria-busy", "true");
   try {
     const modulo = await import(`./vistas/${nombreRuta}.js`);
-    modulo.render(contenedorPrincipal);
+    modulo.render(contenedorPrincipal, params);
   } catch (error) {
     console.error(`No se pudo cargar la vista "${nombreRuta}"`, error);
     contenedorPrincipal.replaceChildren(
@@ -48,11 +52,18 @@ async function renderVista(nombreRuta, contenedorPrincipal) {
 }
 
 function enrutar() {
-  const ruta = rutaActual();
+  const { ruta, params } = analizarHash();
   const contenedorPrincipal = document.getElementById("vista-principal");
   const nav = document.getElementById("nav-inferior");
+  const botonSos = document.getElementById("boton-sos");
+  const esPantallaCompleta = PANTALLAS_COMPLETAS.includes(ruta);
+
+  nav.classList.toggle("hidden", esPantallaCompleta);
+  botonSos.classList.toggle("hidden", esPantallaCompleta);
+  contenedorPrincipal.classList.toggle("pb-[calc(56px+env(safe-area-inset-bottom))]", !esPantallaCompleta);
+
   renderNav(nav, ruta);
-  renderVista(ruta, contenedorPrincipal);
+  renderVista(ruta, params, contenedorPrincipal);
 }
 
 function registrarServiceWorker() {
@@ -65,8 +76,18 @@ function registrarServiceWorker() {
   }
 }
 
-function iniciar() {
+async function sembrarDatosBase() {
+  try {
+    const respuesta = await fetch("./data/alimentos.json");
+    if (respuesta.ok) sembrarAlimentosSiVacio(await respuesta.json());
+  } catch (error) {
+    console.error("No se pudo cargar la base de alimentos", error);
+  }
+}
+
+async function iniciar() {
   obtenerEstado(); // asegura que el perfil semilla exista antes de renderizar
+  await sembrarDatosBase();
   window.addEventListener("hashchange", enrutar);
   enrutar();
   registrarServiceWorker();

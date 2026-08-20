@@ -7,7 +7,7 @@ const VERSION_ESQUEMA = 1;
 
 let cache = null;
 
-function hoyIso() {
+export function hoyIso() {
   return new Date().toISOString().slice(0, 10);
 }
 
@@ -153,6 +153,14 @@ export function sembrarPlanSemanalSiVacio(plan) {
     persistir();
   }
   return estado.plan_semanal;
+}
+
+export function agregarReceta(receta) {
+  const estado = cargar();
+  const conId = { id: receta.id || generarId(), ...receta };
+  estado.recetas.push(conId);
+  persistir();
+  return conId;
 }
 
 export function guardarPlanSemanal(plan) {

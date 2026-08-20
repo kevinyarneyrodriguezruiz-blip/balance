@@ -1,5 +1,46 @@
 # Bitácora de decisiones técnicas
 
+## Fase 2 — alimentos.json, vista Registrar, vista Hoy
+
+**Construido:** `data/alimentos.json` (80 entradas), `js/vistas/registrar.js`
+(modal de registro: buscador por prefijo, favoritos/recientes, carrito
+multi-item, guardar como receta), `js/vistas/hoy.js` (anillo de kcal
+restantes en SVG, barras de macros, 4 tarjetas de comida, botón "+ Extra"
+con presupuesto de antojos). `app.js` ahora siembra `alimentos.json` en
+`localStorage` la primera vez que abre la app, y el router soporta query
+params (`#/registrar?momento=desayuno&volver=hoy`) y pantallas de tipo modal
+que ocultan el nav inferior y el botón SOS.
+
+**Decisión — origen de datos de `alimentos.json`:** de las 80 entradas
+pedidas en §9, solo 31 aparecen en las tablas de `docs/PLAN_NUTRICIONAL.md`
+§3 (con kcal + un macro). Para esas 31 se usó el valor del plan convertido a
+base 100 g, sin marcar `verificar`. Las 49 restantes (todas las verduras,
+frutas salvo aguacate, lácteos, y buena parte de proteínas/grasas/bebidas que
+el plan no cubre) se completaron con valores típicos de tablas de composición
+colombianas/estándar y quedaron con `"verificar": true` — son estimaciones
+razonables, no datos verificados contra el ICBF, y Kevin debe revisarlas.
+
+**Decisión — "Registrar" es una ruta de pantalla completa, no un `<dialog>`:**
+con hash routing simple no hay necesidad de manejar un modal real; `#/registrar`
+renderiza a pantalla completa y oculta nav/SOS, con un botón "←" que vuelve a
+la ruta indicada en `?volver=`. Es visualmente equivalente a una hoja modal y
+evita la complejidad de manejar apertura/cierre de `<dialog>` con foco y
+scroll-lock a mano.
+
+**Decisión — tarjetas de comida en Hoy sin receta todavía:** como
+`recetas.json`/`plan_semanal.json` no existen hasta la Fase 3, cada tarjeta
+de comida (Desayuno/Almuerzo/Merienda/Cena) hoy solo muestra si ya se
+registró algo y un botón "Registrar" que abre el modal con el momento
+preseleccionado. En la Fase 3 se agrega el nombre de la receta planificada y
+el botón de un toque "Registrar como planificado", sin tener que tocar esta
+vista de nuevo desde cero.
+
+**Pendiente de verificación manual (no bloqueante):** no hay navegador
+disponible en este entorno para probar la UI visualmente; se verificó
+sintaxis con `node --check` en los 5 módulos y que todas las rutas
+responden 200 vía `python3 -m http.server`, pero Kevin debe abrir la app en
+Safari antes de confiar en que el flujo de registro se siente bien al tacto.
+
 ## Fase 1 — Shell, db.js, calculos.js, vista Perfil
 
 **Construido:**
