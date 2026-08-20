@@ -1,0 +1,44 @@
+{
+  "lunes": {
+    "desayuno": "d1_arepa_huevos",
+    "almuerzo": "a1_pollo_guisado",
+    "merienda": "m1_yogur_fruta",
+    "cena": "c1_sopa_pollo"
+  },
+  "martes": {
+    "desayuno": "d2_avena_proteica",
+    "almuerzo": "a2_bandeja_controlada",
+    "merienda": "m2_huevos_mandarina",
+    "cena": "c2_salteado"
+  },
+  "miercoles": {
+    "desayuno": "d3_bowl_sobras",
+    "almuerzo": "a3_pescado_plancha",
+    "merienda": "m3_queso_pan",
+    "cena": "c3_ensalada_atun"
+  },
+  "jueves": {
+    "desayuno": "d1_arepa_huevos",
+    "almuerzo": "a4_sancocho",
+    "merienda": "m4_atun_galletas",
+    "cena": "c4_huevos_noche"
+  },
+  "viernes": {
+    "desayuno": "d2_avena_proteica",
+    "almuerzo": "a1_pollo_guisado",
+    "merienda": "m5_proteina_banano",
+    "cena": "c1_sopa_pollo"
+  },
+  "sabado": {
+    "desayuno": "d3_bowl_sobras",
+    "almuerzo": "a2_bandeja_controlada",
+    "merienda": "m1_yogur_fruta",
+    "cena": "c2_salteado"
+  },
+  "domingo": {
+    "desayuno": "d1_arepa_huevos",
+    "almuerzo": "a3_pescado_plancha",
+    "merienda": "m2_huevos_mandarina",
+    "cena": "c3_ensalada_atun"
+  }
+}

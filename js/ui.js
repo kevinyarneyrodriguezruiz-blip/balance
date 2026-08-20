@@ -26,6 +26,14 @@ export function formatearFechaLarga(fechaIso) {
   return fecha.toLocaleDateString("es-CO", { day: "numeric", month: "long" });
 }
 
+const DIAS_SEMANA = ["domingo", "lunes", "martes", "miercoles", "jueves", "viernes", "sabado"];
+
+export function diaSemanaClave(fechaIso) {
+  return DIAS_SEMANA[new Date(fechaIso + "T00:00:00").getDay()];
+}
+
+export { DIAS_SEMANA };
+
 let temporizadorToast = null;
 export function mostrarToast(mensaje) {
   let contenedor = document.getElementById("toast");

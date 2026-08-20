@@ -1,5 +1,38 @@
 # Bitácora de decisiones técnicas
 
+## Fase 3 — recetas.json, plan_semanal.json, vista Plan, lista de mercado
+
+**Construido:** `data/recetas.json` (16 recetas: 3 desayunos, 4 almuerzos, 5
+meriendas, 4 cenas, de §4 del plan nutricional), `data/plan_semanal.json`
+(rotación de 7 días, verificada por script para que ningún momento repita
+receta en días consecutivos), `js/vistas/plan.js` (vista semanal con detalle
+de receta expandible, botón "Cambiar" para intercambiar receta por otra del
+mismo momento, y generador de lista de mercado con selección de días,
+agrupado por categoría y botón "Copiar como texto"). `calculos.js` ganó
+`calcularMacrosReceta()`. `js/vistas/hoy.js` ahora lee el plan del día
+(según el día de la semana real) y permite registrar la comida planificada
+de un solo toque, sin pasar por el modal de Registrar.
+
+**Decisión — ingrediente faltante (`galletas_soda`):** la receta M4 (atún
+con galletas de soda) necesita un alimento que no está en la lista de 80 de
+§9 de la especificación. Se agregó como entrada #81 de `alimentos.json`,
+marcada `"verificar": true`, en vez de omitir el ingrediente o inventar un
+`alimento_id` que no resuelve — un ingrediente de receta que no existe en la
+base de alimentos rompería el cálculo de macros de esa receta.
+
+**Decisión — cantidades "al gusto" o "ensalada libre":** varias recetas del
+plan (tomate/cebolla/cilantro "al gusto", "ensalada libre") no traen gramaje.
+Se asignaron cantidades razonables y pequeñas (25-50 g) a los vegetales
+listados; cilantro y limón no están en la base de 80 alimentos y son
+calóricamente insignificantes, así que se mencionan solo en los pasos de
+preparación, no como ingrediente cuantificado.
+
+**Verificado:** un script valida que los 16 `alimento_id` referenciados en
+`recetas.json` (más los ya usados en fases previas) existan todos en
+`alimentos.json`, y que la rotación semanal no repita receta en días
+consecutivos por cada momento. Los 4 módulos nuevos/editados pasan
+`node --check` y las rutas responden 200.
+
 ## Fase 2 — alimentos.json, vista Registrar, vista Hoy
 
 **Construido:** `data/alimentos.json` (80 entradas), `js/vistas/registrar.js`

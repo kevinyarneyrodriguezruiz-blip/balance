@@ -1,5 +1,16 @@
-import { obtenerObjetivos, obtenerRegistrosComida, obtenerPerfil, hayEntrenoEnFecha, hoyIso } from "../db.js";
-import { el, formatearFechaLarga } from "../ui.js";
+import {
+  obtenerObjetivos,
+  obtenerRegistrosComida,
+  obtenerPerfil,
+  obtenerPlanSemanal,
+  obtenerRecetas,
+  obtenerAlimentos,
+  agregarRegistroComida,
+  hayEntrenoEnFecha,
+  hoyIso,
+} from "../db.js";
+import { calcularMacrosReceta } from "../calculos.js";
+import { el, formatearFechaLarga, diaSemanaClave, mostrarToast } from "../ui.js";
 
 const MOMENTOS = [
   { valor: "desayuno", etiqueta: "Desayuno" },
@@ -48,7 +59,11 @@ function anillo(consumido, objetivo) {
 
   const textoCentral = el("div", { class: "absolute inset-0 flex flex-col items-center justify-center" }, [
     el("span", { class: "text-3xl font-bold text-neutral-900" }, `${Math.max(restante, 0)}`),
-    el("span", { class: "text-xs text-neutral-400" }, restante >= 0 ? "kcal restantes" : `${Math.abs(restante)} kcal sobre el objetivo`),
+    el(
+      "span",
+      { class: "text-xs text-neutral-400" },
+      restante >= 0 ? "kcal restantes" : `${Math.abs(restante)} kcal sobre el objetivo`
+    ),
   ]);
 
   return el("div", { class: "relative w-48 h-48 mx-auto" }, [svg, textoCentral]);
@@ -68,31 +83,13 @@ function barraMacro(etiqueta, consumido, objetivo) {
   ]);
 }
 
-function tarjetaComida(momento, etiqueta, consumido) {
-  return el("div", { class: "bg-white rounded-2xl shadow-sm p-4 flex items-center justify-between" }, [
-    el("div", {}, [
-      el("p", { class: "font-semibold" }, etiqueta),
-      el(
-        "p",
-        { class: "text-xs text-neutral-400" },
-        consumido > 0 ? `${Math.round(consumido)} kcal registradas` : "Sin registrar todavía"
-      ),
-    ]),
-    el(
-      "a",
-      {
-        href: `#/registrar?momento=${momento}&volver=hoy`,
-        class: "min-h-[44px] px-4 rounded-xl bg-emerald-50 text-emerald-700 font-semibold flex items-center",
-      },
-      "Registrar"
-    ),
-  ]);
-}
-
 export function render(contenedor) {
   const fecha = hoyIso();
   const perfil = obtenerPerfil();
   const objetivos = obtenerObjetivos();
+  const alimentos = obtenerAlimentos();
+  const recetas = obtenerRecetas();
+  const planHoy = obtenerPlanSemanal()[diaSemanaClave(fecha)] || {};
   const registrosHoy = obtenerRegistrosComida(fecha);
 
   const conEntreno = hayEntrenoEnFecha(fecha);
@@ -112,17 +109,87 @@ export function render(contenedor) {
   const kcalExtraHoy = registrosHoy.filter((r) => r.momento === "extra").reduce((s, r) => s + r.kcal, 0);
   const presupuestoRestante = Math.max(perfil.presupuesto_antojos_kcal - kcalExtraHoy, 0);
 
-  const tarjetasComida = MOMENTOS.map((m) => {
-    const consumido = registrosHoy.filter((r) => r.momento === m.valor).reduce((s, r) => s + r.kcal, 0);
-    return tarjetaComida(m.valor, m.etiqueta, consumido);
-  });
+  function tarjetaComida(momento, etiqueta) {
+    const yaRegistrado = registrosHoy.filter((r) => r.momento === momento);
+    const kcalRegistrada = yaRegistrado.reduce((s, r) => s + r.kcal, 0);
+
+    if (yaRegistrado.length > 0) {
+      return el("div", { class: "bg-white rounded-2xl shadow-sm p-4 flex items-center justify-between" }, [
+        el("div", {}, [
+          el("p", { class: "font-semibold" }, etiqueta),
+          el("p", { class: "text-xs text-emerald-600" }, `${Math.round(kcalRegistrada)} kcal registradas`),
+        ]),
+        el(
+          "a",
+          {
+            href: `#/registrar?momento=${momento}&volver=hoy`,
+            class: "min-h-[44px] px-4 rounded-xl text-neutral-500 font-medium flex items-center",
+          },
+          "+ Agregar"
+        ),
+      ]);
+    }
+
+    const recetaId = planHoy[momento];
+    const receta = recetaId ? recetas.find((r) => r.id === recetaId) : null;
+
+    if (receta) {
+      const macros = calcularMacrosReceta(receta, alimentos);
+      const botonRegistrar = el(
+        "button",
+        {
+          type: "button",
+          class: "min-h-[44px] px-4 rounded-xl bg-emerald-600 text-white font-semibold",
+          onClick: () => {
+            agregarRegistroComida({
+              fecha,
+              momento,
+              origen: "receta",
+              receta_id: receta.id,
+              items: receta.ingredientes,
+              kcal: Math.round(macros.kcal),
+              proteina: Math.round(macros.proteina),
+              carbos: Math.round(macros.carbos),
+              grasa: Math.round(macros.grasa),
+              nota: "",
+              estado_animo: null,
+            });
+            mostrarToast("Registrado");
+            render(contenedor);
+          },
+        },
+        "Registrar"
+      );
+      return el("div", { class: "bg-white rounded-2xl shadow-sm p-4 flex items-center justify-between gap-2" }, [
+        el("div", { class: "min-w-0" }, [
+          el("p", { class: "font-semibold" }, etiqueta),
+          el("p", { class: "text-xs text-neutral-500 truncate" }, `${receta.nombre} · ${Math.round(macros.kcal)} kcal`),
+        ]),
+        botonRegistrar,
+      ]);
+    }
+
+    return el("div", { class: "bg-white rounded-2xl shadow-sm p-4 flex items-center justify-between" }, [
+      el("div", {}, [el("p", { class: "font-semibold" }, etiqueta), el("p", { class: "text-xs text-neutral-400" }, "Sin plan para hoy")]),
+      el(
+        "a",
+        {
+          href: `#/registrar?momento=${momento}&volver=hoy`,
+          class: "min-h-[44px] px-4 rounded-xl bg-emerald-50 text-emerald-700 font-semibold flex items-center",
+        },
+        "Registrar"
+      ),
+    ]);
+  }
 
   contenedor.replaceChildren(
     el("div", { class: "p-4 space-y-5 pb-28" }, [
       el("header", {}, [
         el("p", { class: "text-sm text-neutral-400 capitalize" }, formatearFechaLarga(fecha)),
         el("h1", { class: "text-xl font-bold" }, `Hola, ${perfil.nombre}`),
-        conEntreno ? el("p", { class: "text-xs text-emerald-600 font-medium" }, "Día de entreno: objetivo con bonus de carbohidratos") : null,
+        conEntreno
+          ? el("p", { class: "text-xs text-emerald-600 font-medium" }, "Día de entreno: objetivo con bonus de carbohidratos")
+          : null,
       ]),
       anillo(totales.kcal, objetivoKcal),
       el("section", { class: "bg-white rounded-2xl shadow-sm p-4 space-y-3" }, [
@@ -130,7 +197,11 @@ export function render(contenedor) {
         barraMacro("Grasa", totales.grasa, objetivos.grasa_g),
         barraMacro("Carbohidratos", totales.carbos, objetivoCarbos),
       ]),
-      el("section", { class: "space-y-2" }, tarjetasComida),
+      el(
+        "section",
+        { class: "space-y-2" },
+        MOMENTOS.map((m) => tarjetaComida(m.valor, m.etiqueta))
+      ),
       el(
         "a",
         {

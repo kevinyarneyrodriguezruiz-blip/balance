@@ -1261,5 +1261,21 @@
       "gramos": 330
     },
     "verificar": true
+  },
+  {
+    "id": "galletas_soda",
+    "nombre": "Galletas de soda",
+    "categoria": "almidon",
+    "base": "100g",
+    "kcal": 430,
+    "proteina": 9.0,
+    "carbos": 71.0,
+    "grasa": 11.0,
+    "fibra": 3.0,
+    "porcion_comun": {
+      "etiqueta": "4 galletas (20g)",
+      "gramos": 20
+    },
+    "verificar": true
   }
 ]

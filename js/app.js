@@ -1,4 +1,4 @@
-import { obtenerEstado, sembrarAlimentosSiVacio } from "./db.js";
+import { obtenerEstado, sembrarAlimentosSiVacio, sembrarRecetasSiVacio, sembrarPlanSemanalSiVacio } from "./db.js";
 import { el } from "./ui.js";
 
 const PESTAÑAS = [
@@ -76,13 +76,19 @@ function registrarServiceWorker() {
   }
 }
 
-async function sembrarDatosBase() {
+async function sembrarJson(ruta, alSembrar) {
   try {
-    const respuesta = await fetch("./data/alimentos.json");
-    if (respuesta.ok) sembrarAlimentosSiVacio(await respuesta.json());
+    const respuesta = await fetch(ruta);
+    if (respuesta.ok) alSembrar(await respuesta.json());
   } catch (error) {
-    console.error("No se pudo cargar la base de alimentos", error);
+    console.error(`No se pudo cargar ${ruta}`, error);
   }
+}
+
+async function sembrarDatosBase() {
+  await sembrarJson("./data/alimentos.json", sembrarAlimentosSiVacio);
+  await sembrarJson("./data/recetas.json", sembrarRecetasSiVacio);
+  await sembrarJson("./data/plan_semanal.json", sembrarPlanSemanalSiVacio);
 }
 
 async function iniciar() {

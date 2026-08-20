@@ -38,6 +38,24 @@ export function calcularMacros(kcalObjetivo, pesoKg) {
 
 // Recalcula el bloque "objetivos" completo a partir del perfil.
 // pesoActualKg: ultimo peso registrado, o peso_inicial_kg si aun no hay registros.
+export function calcularMacrosReceta(receta, alimentos) {
+  const porId = Object.fromEntries(alimentos.map((a) => [a.id, a]));
+  return receta.ingredientes.reduce(
+    (acc, ing) => {
+      const alimento = porId[ing.alimento_id];
+      if (!alimento) return acc;
+      const factor = ing.gramos / 100;
+      return {
+        kcal: acc.kcal + alimento.kcal * factor,
+        proteina: acc.proteina + alimento.proteina * factor,
+        carbos: acc.carbos + alimento.carbos * factor,
+        grasa: acc.grasa + alimento.grasa * factor,
+      };
+    },
+    { kcal: 0, proteina: 0, carbos: 0, grasa: 0 }
+  );
+}
+
 export function calcularObjetivos(perfil, pesoActualKg, hoy = new Date()) {
   const edadAnios = edad(perfil.fecha_nacimiento, hoy);
   const tmb = calcularTmb(pesoActualKg, perfil.altura_cm, edadAnios, perfil.sexo);

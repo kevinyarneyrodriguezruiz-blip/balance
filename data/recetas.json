@@ -1,0 +1,522 @@
+[
+  {
+    "id": "d1_arepa_huevos",
+    "nombre": "Arepa asada con huevos revueltos",
+    "momento": "desayuno",
+    "porciones": 1,
+    "ingredientes": [
+      {
+        "alimento_id": "arepa_maiz_asada",
+        "gramos": 60
+      },
+      {
+        "alimento_id": "huevo_entero",
+        "gramos": 200
+      },
+      {
+        "alimento_id": "aceite_vegetal",
+        "gramos": 5
+      },
+      {
+        "alimento_id": "tomate",
+        "gramos": 30
+      },
+      {
+        "alimento_id": "cebolla",
+        "gramos": 15
+      }
+    ],
+    "pasos": [
+      "Asar la arepa 6 min por lado.",
+      "Revolver los huevos con tomate y cebolla picados en 1 cdita de aceite.",
+      "Servir con cafe o te sin azucar."
+    ],
+    "tiempo_min": 15
+  },
+  {
+    "id": "d2_avena_proteica",
+    "nombre": "Avena proteica",
+    "momento": "desayuno",
+    "porciones": 1,
+    "ingredientes": [
+      {
+        "alimento_id": "avena_hojuelas",
+        "gramos": 40
+      },
+      {
+        "alimento_id": "leche_descremada",
+        "gramos": 250
+      },
+      {
+        "alimento_id": "banano",
+        "gramos": 60
+      },
+      {
+        "alimento_id": "proteina_polvo",
+        "gramos": 30
+      }
+    ],
+    "pasos": [
+      "Cocinar la avena en la leche descremada a fuego bajo 5 min.",
+      "Agregar el banano en trozos.",
+      "Mezclar el scoop de proteina al final, fuera del fuego."
+    ],
+    "tiempo_min": 10
+  },
+  {
+    "id": "d3_bowl_sobras",
+    "nombre": "Bowl de sobras",
+    "momento": "desayuno",
+    "porciones": 1,
+    "ingredientes": [
+      {
+        "alimento_id": "huevo_entero",
+        "gramos": 100
+      },
+      {
+        "alimento_id": "frijol_cocido",
+        "gramos": 120
+      },
+      {
+        "alimento_id": "arepa_maiz_asada",
+        "gramos": 40
+      },
+      {
+        "alimento_id": "aguacate",
+        "gramos": 40
+      }
+    ],
+    "pasos": [
+      "Freir los huevos a la plancha.",
+      "Calentar el frijol del dia anterior.",
+      "Servir con media arepa y el aguacate."
+    ],
+    "tiempo_min": 10
+  },
+  {
+    "id": "a1_pollo_guisado",
+    "nombre": "Pollo guisado",
+    "momento": "almuerzo",
+    "porciones": 1,
+    "ingredientes": [
+      {
+        "alimento_id": "pechuga_pollo_sin_piel",
+        "gramos": 200
+      },
+      {
+        "alimento_id": "hogao",
+        "gramos": 40
+      },
+      {
+        "alimento_id": "aceite_vegetal",
+        "gramos": 10
+      },
+      {
+        "alimento_id": "arroz_blanco_cocido",
+        "gramos": 150
+      },
+      {
+        "alimento_id": "platano_maduro_asado",
+        "gramos": 70
+      },
+      {
+        "alimento_id": "repollo",
+        "gramos": 50
+      },
+      {
+        "alimento_id": "zanahoria",
+        "gramos": 30
+      },
+      {
+        "alimento_id": "tomate",
+        "gramos": 30
+      }
+    ],
+    "pasos": [
+      "Guisar la pechuga en el hogao, maximo 1 cda de aceite.",
+      "Servir con arroz y platano asado.",
+      "Acompañar con ensalada libre de repollo, zanahoria y tomate."
+    ],
+    "tiempo_min": 35
+  },
+  {
+    "id": "a2_bandeja_controlada",
+    "nombre": "Bandeja controlada",
+    "momento": "almuerzo",
+    "porciones": 1,
+    "ingredientes": [
+      {
+        "alimento_id": "carne_res_magra",
+        "gramos": 180
+      },
+      {
+        "alimento_id": "frijol_cocido",
+        "gramos": 150
+      },
+      {
+        "alimento_id": "arroz_blanco_cocido",
+        "gramos": 100
+      },
+      {
+        "alimento_id": "aguacate",
+        "gramos": 40
+      },
+      {
+        "alimento_id": "repollo",
+        "gramos": 50
+      },
+      {
+        "alimento_id": "tomate",
+        "gramos": 30
+      }
+    ],
+    "pasos": [
+      "Asar la carne.",
+      "Servir con frijol, arroz y aguacate.",
+      "Acompañar con ensalada libre."
+    ],
+    "tiempo_min": 30
+  },
+  {
+    "id": "a3_pescado_plancha",
+    "nombre": "Pescado a la plancha",
+    "momento": "almuerzo",
+    "porciones": 1,
+    "ingredientes": [
+      {
+        "alimento_id": "tilapia",
+        "gramos": 200
+      },
+      {
+        "alimento_id": "aceite_vegetal",
+        "gramos": 10
+      },
+      {
+        "alimento_id": "yuca_cocida",
+        "gramos": 120
+      },
+      {
+        "alimento_id": "lechuga",
+        "gramos": 40
+      },
+      {
+        "alimento_id": "tomate",
+        "gramos": 30
+      },
+      {
+        "alimento_id": "pepino",
+        "gramos": 40
+      }
+    ],
+    "pasos": [
+      "Cocinar la tilapia a la plancha con 1 cda de aceite.",
+      "Servir con yuca cocida.",
+      "Acompañar con ensalada grande y limonada sin azucar."
+    ],
+    "tiempo_min": 25
+  },
+  {
+    "id": "a4_sancocho",
+    "nombre": "Sancocho",
+    "momento": "almuerzo",
+    "porciones": 1,
+    "ingredientes": [
+      {
+        "alimento_id": "pechuga_pollo_sin_piel",
+        "gramos": 200
+      },
+      {
+        "alimento_id": "papa_pastusa_cocida",
+        "gramos": 70
+      },
+      {
+        "alimento_id": "yuca_cocida",
+        "gramos": 70
+      },
+      {
+        "alimento_id": "platano_verde_cocido",
+        "gramos": 60
+      },
+      {
+        "alimento_id": "repollo",
+        "gramos": 50
+      },
+      {
+        "alimento_id": "tomate",
+        "gramos": 30
+      }
+    ],
+    "pasos": [
+      "Cocinar la presa de pollo con los tuberculos hasta ablandar.",
+      "Servir un pocillo del caldo con sus tuberculos, sin arroz adicional.",
+      "Acompañar con ensalada."
+    ],
+    "tiempo_min": 50
+  },
+  {
+    "id": "m1_yogur_fruta",
+    "nombre": "Yogur griego con fruta",
+    "momento": "merienda",
+    "porciones": 1,
+    "ingredientes": [
+      {
+        "alimento_id": "yogur_griego_sin_azucar",
+        "gramos": 170
+      },
+      {
+        "alimento_id": "banano",
+        "gramos": 100
+      }
+    ],
+    "pasos": [
+      "Servir el yogur en un bowl.",
+      "Agregar la fruta en trozos."
+    ],
+    "tiempo_min": 3
+  },
+  {
+    "id": "m2_huevos_mandarina",
+    "nombre": "Huevos cocidos con mandarina",
+    "momento": "merienda",
+    "porciones": 1,
+    "ingredientes": [
+      {
+        "alimento_id": "huevo_entero",
+        "gramos": 150
+      },
+      {
+        "alimento_id": "mandarina",
+        "gramos": 85
+      }
+    ],
+    "pasos": [
+      "Cocinar los huevos 8-10 min.",
+      "Pelar y comer con la mandarina."
+    ],
+    "tiempo_min": 12
+  },
+  {
+    "id": "m3_queso_pan",
+    "nombre": "Queso campesino con pan integral",
+    "momento": "merienda",
+    "porciones": 1,
+    "ingredientes": [
+      {
+        "alimento_id": "queso_campesino",
+        "gramos": 40
+      },
+      {
+        "alimento_id": "pan_integral",
+        "gramos": 25
+      },
+      {
+        "alimento_id": "tomate",
+        "gramos": 30
+      }
+    ],
+    "pasos": [
+      "Tostar el pan integral.",
+      "Servir con el queso campesino y tomate en rodajas."
+    ],
+    "tiempo_min": 5
+  },
+  {
+    "id": "m4_atun_galletas",
+    "nombre": "Atun con galletas de soda",
+    "momento": "merienda",
+    "porciones": 1,
+    "ingredientes": [
+      {
+        "alimento_id": "atun_agua",
+        "gramos": 80
+      },
+      {
+        "alimento_id": "galletas_soda",
+        "gramos": 20
+      }
+    ],
+    "pasos": [
+      "Escurrir bien el atun.",
+      "Comer con las galletas de soda."
+    ],
+    "tiempo_min": 3
+  },
+  {
+    "id": "m5_proteina_banano",
+    "nombre": "Proteina con banano (post-gym)",
+    "momento": "merienda",
+    "porciones": 1,
+    "ingredientes": [
+      {
+        "alimento_id": "proteina_polvo",
+        "gramos": 30
+      },
+      {
+        "alimento_id": "banano",
+        "gramos": 120
+      }
+    ],
+    "pasos": [
+      "Mezclar el scoop de proteina con agua o leche.",
+      "Acompañar con el banano."
+    ],
+    "tiempo_min": 3
+  },
+  {
+    "id": "c1_sopa_pollo",
+    "nombre": "Sopa de pollo que llena sin pesar",
+    "momento": "cena",
+    "porciones": 1,
+    "ingredientes": [
+      {
+        "alimento_id": "pechuga_pollo_sin_piel",
+        "gramos": 180
+      },
+      {
+        "alimento_id": "auyama",
+        "gramos": 50
+      },
+      {
+        "alimento_id": "zanahoria",
+        "gramos": 30
+      },
+      {
+        "alimento_id": "apio",
+        "gramos": 20
+      },
+      {
+        "alimento_id": "cebolla",
+        "gramos": 15
+      },
+      {
+        "alimento_id": "arepa_maiz_asada",
+        "gramos": 50
+      }
+    ],
+    "pasos": [
+      "Hacer un caldo de verduras con auyama, zanahoria, apio y cebolla.",
+      "Agregar el pollo desmechado.",
+      "Servir con una arepa pequeña."
+    ],
+    "tiempo_min": 40
+  },
+  {
+    "id": "c2_salteado",
+    "nombre": "Salteado de carne con verduras",
+    "momento": "cena",
+    "porciones": 1,
+    "ingredientes": [
+      {
+        "alimento_id": "carne_res_magra",
+        "gramos": 180
+      },
+      {
+        "alimento_id": "pimenton",
+        "gramos": 40
+      },
+      {
+        "alimento_id": "cebolla",
+        "gramos": 30
+      },
+      {
+        "alimento_id": "habichuela",
+        "gramos": 40
+      },
+      {
+        "alimento_id": "zucchini",
+        "gramos": 40
+      },
+      {
+        "alimento_id": "aceite_vegetal",
+        "gramos": 10
+      },
+      {
+        "alimento_id": "arroz_blanco_cocido",
+        "gramos": 100
+      }
+    ],
+    "pasos": [
+      "Cortar la carne en tiras y saltear con las verduras en 1 cda de aceite.",
+      "Servir con arroz."
+    ],
+    "tiempo_min": 25
+  },
+  {
+    "id": "c3_ensalada_atun",
+    "nombre": "Ensalada fuerte de atun",
+    "momento": "cena",
+    "porciones": 1,
+    "ingredientes": [
+      {
+        "alimento_id": "atun_agua",
+        "gramos": 160
+      },
+      {
+        "alimento_id": "lechuga",
+        "gramos": 40
+      },
+      {
+        "alimento_id": "tomate",
+        "gramos": 30
+      },
+      {
+        "alimento_id": "pepino",
+        "gramos": 40
+      },
+      {
+        "alimento_id": "cebolla",
+        "gramos": 15
+      },
+      {
+        "alimento_id": "huevo_entero",
+        "gramos": 50
+      },
+      {
+        "alimento_id": "aguacate",
+        "gramos": 50
+      },
+      {
+        "alimento_id": "arepa_maiz_asada",
+        "gramos": 50
+      }
+    ],
+    "pasos": [
+      "Mezclar el atun escurrido con la ensalada y el huevo duro en trozos.",
+      "Servir con el aguacate y una arepa pequeña."
+    ],
+    "tiempo_min": 15
+  },
+  {
+    "id": "c4_huevos_noche",
+    "nombre": "Huevos de noche",
+    "momento": "cena",
+    "porciones": 1,
+    "ingredientes": [
+      {
+        "alimento_id": "huevo_entero",
+        "gramos": 200
+      },
+      {
+        "alimento_id": "espinaca",
+        "gramos": 30
+      },
+      {
+        "alimento_id": "tomate",
+        "gramos": 30
+      },
+      {
+        "alimento_id": "arepa_maiz_asada",
+        "gramos": 50
+      },
+      {
+        "alimento_id": "aguacate",
+        "gramos": 40
+      }
+    ],
+    "pasos": [
+      "Revolver los huevos con espinaca y tomate.",
+      "Servir con arepa o pan integral y el aguacate."
+    ],
+    "tiempo_min": 12
+  }
+]
