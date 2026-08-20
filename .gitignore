@@ -1,0 +1,4 @@
+data/usuario*.json
+backups/
+*.local.json
+.DS_Store
