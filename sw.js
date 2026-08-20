@@ -3,7 +3,7 @@
 // asi las vistas/datos que se agreguen en fases futuras se cachean solos sin
 // tener que tocar este archivo cada vez.
 
-const CACHE_NAME = "balance-v2";
+const CACHE_NAME = "balance-v3";
 
 const ARCHIVOS_PRECARGA = [
   "./",
@@ -18,6 +18,7 @@ const ARCHIVOS_PRECARGA = [
   "./js/vistas/hoy.js",
   "./js/vistas/registrar.js",
   "./js/vistas/plan.js",
+  "./js/vistas/cuerpo.js",
   "./data/alimentos.json",
   "./data/recetas.json",
   "./data/plan_semanal.json",

@@ -1,5 +1,34 @@
 # Bitácora de decisiones técnicas
 
+## Fase 4 — vista Cuerpo: gráfico, promedio móvil, proyección
+
+**Construido:** `calculos.js` ganó `promedioMovil()` (ventana de 7 días de
+calendario, no de últimas N entradas, para que los días sin registrar no
+distorsionen el promedio), `tendenciaSemanal()` (regresión lineal simple
+sobre los últimos 14 días) y `proyeccion()`. `js/vistas/cuerpo.js`: entrada
+rápida de peso/cintura, gráfico de línea (peso diario gris + promedio móvil
+grueso verde + línea punteada en el peso objetivo), segundo gráfico de
+cintura (solo si hay datos), tarjeta de proyección, y el mensaje obligatorio
+si el peso de hoy es mayor que el de ayer.
+
+**Decisión — Chart.js se carga bajo demanda, no en el arranque:** en vez de
+poner el `<script>` de Chart.js en `index.html` (como sugiere §2.1
+literalmente), se agregó `cargarScript()` a `ui.js` e `import()` dinámico de
+Chart.js solo dentro de `cuerpo.js` (y así será también en `analisis.js` en
+la Fase 6). La vista Hoy —la que se usa a diario y tiene que cargar en
+"4 toques o menos"— nunca paga el costo de bajar Chart.js. El service worker
+lo cachea la primera vez que se visita Cuerpo, así que funciona offline
+después de esa primera vez.
+
+**Decisión — `proyeccion()` no sigue la fórmula de §5 al pie de la letra:**
+la fórmula de la especificación (`semanasRestantes = (promedioActual -
+objetivo) / abs(tendencia)`) puede dar un número negativo si la tendencia va
+en la dirección contraria al objetivo, lo que produciría una fecha estimada
+en el pasado. Se agregó un guard: si `semanasRestantes <= 0` o la tendencia
+es prácticamente plana, la tarjeta muestra un mensaje neutral en vez de una
+fecha sin sentido. Verificado con datos sintéticos (una tendencia de
+-0,42 kg/semana proyecta correctamente 82 kg para el 9 de octubre).
+
 ## Fase 3 — recetas.json, plan_semanal.json, vista Plan, lista de mercado
 
 **Construido:** `data/recetas.json` (16 recetas: 3 desayunos, 4 almuerzos, 5

@@ -34,6 +34,23 @@ export function diaSemanaClave(fechaIso) {
 
 export { DIAS_SEMANA };
 
+const scriptsCargados = new Map();
+
+// Carga un <script> externo una sola vez (usado para Chart.js, que solo
+// hace falta en Cuerpo y Analisis, no en el arranque de la app).
+export function cargarScript(url) {
+  if (scriptsCargados.has(url)) return scriptsCargados.get(url);
+  const promesa = new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = url;
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error(`No se pudo cargar ${url}`));
+    document.head.appendChild(script);
+  });
+  scriptsCargados.set(url, promesa);
+  return promesa;
+}
+
 let temporizadorToast = null;
 export function mostrarToast(mensaje) {
   let contenedor = document.getElementById("toast");

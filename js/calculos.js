@@ -38,6 +38,58 @@ export function calcularMacros(kcalObjetivo, pesoKg) {
 
 // Recalcula el bloque "objetivos" completo a partir del perfil.
 // pesoActualKg: ultimo peso registrado, o peso_inicial_kg si aun no hay registros.
+// registros: array de {fecha, peso_kg}, ordenado ascendente por fecha.
+// Para cada registro promedia los peso_kg de los ultimos `ventanaDias`
+// dias de calendario (no las ultimas N entradas), asi los huecos por dias
+// sin registrar no distorsionan el promedio.
+export function promedioMovil(registros, ventanaDias = 7) {
+  return registros.map((r) => {
+    const fechaActual = new Date(r.fecha);
+    const enVentana = registros.filter((otro) => {
+      const dias = (fechaActual - new Date(otro.fecha)) / 86400000;
+      return dias >= 0 && dias < ventanaDias;
+    });
+    const promedio = enVentana.reduce((suma, x) => suma + x.peso_kg, 0) / enVentana.length;
+    return { fecha: r.fecha, promedio };
+  });
+}
+
+// Regresion lineal simple de peso_kg vs. dias, sobre los registros de los
+// ultimos `diasVentana` dias de calendario. Devuelve kg/semana (negativo si
+// esta bajando de peso).
+export function tendenciaSemanal(registros, diasVentana = 14) {
+  if (registros.length < 2) return 0;
+  const ultimaFecha = new Date(registros.at(-1).fecha);
+  const ventana = registros.filter((r) => (ultimaFecha - new Date(r.fecha)) / 86400000 < diasVentana);
+  if (ventana.length < 2) return 0;
+
+  const inicio = new Date(ventana[0].fecha);
+  const xs = ventana.map((r) => (new Date(r.fecha) - inicio) / 86400000);
+  const ys = ventana.map((r) => r.peso_kg);
+  const n = xs.length;
+  const sumaX = xs.reduce((a, b) => a + b, 0);
+  const sumaY = ys.reduce((a, b) => a + b, 0);
+  const sumaXY = xs.reduce((s, x, i) => s + x * ys[i], 0);
+  const sumaXX = xs.reduce((s, x) => s + x * x, 0);
+  const denominador = n * sumaXX - sumaX * sumaX;
+  if (denominador === 0) return 0;
+
+  const pendientePorDia = (n * sumaXY - sumaX * sumaY) / denominador;
+  return pendientePorDia * 7;
+}
+
+// Proyecta cuando se alcanza pesoObjetivo si la tendencia actual se mantiene.
+// Devuelve null si la tendencia es plana o va en la direccion contraria al
+// objetivo (no hay una fecha futura razonable que proyectar).
+export function proyeccion(promedioActual, pesoObjetivo, tendenciaSemanalKg, hoy = new Date()) {
+  if (!tendenciaSemanalKg) return null;
+  const semanasRestantes = (promedioActual - pesoObjetivo) / Math.abs(tendenciaSemanalKg);
+  if (semanasRestantes <= 0) return null;
+  const fecha = new Date(hoy);
+  fecha.setDate(fecha.getDate() + Math.round(semanasRestantes * 7));
+  return { semanasRestantes, fechaEstimada: fecha.toISOString().slice(0, 10) };
+}
+
 export function calcularMacrosReceta(receta, alimentos) {
   const porId = Object.fromEntries(alimentos.map((a) => [a.id, a]));
   return receta.ingredientes.reduce(
